@@ -1,0 +1,130 @@
+{
+  "operations": {
+    "ONBOARD": {
+      "label": "Customer Onboarding",
+      "icon": "PersonAdd",
+      "color": "#4FC3F7",
+      "endpoint_key": "onboard_url",
+      "method": "POST",
+      "requires_contract": false,
+      "requires_hana": false,
+      "requires_end_user_id": false,
+      "default_payload_template": "onboard",
+      "description": "Registers a new customer in the system. Generates uniqueID.",
+      "output_fields": ["end_user_id", "contract_id"]
+    },
+    "WALLET_TOPUP": {
+      "label": "Wallet Top-Up",
+      "icon": "AccountBalanceWallet",
+      "color": "#81C784",
+      "endpoint_key": "topup_url",
+      "method": "POST",
+      "requires_contract": false,
+      "requires_hana": false,
+      "requires_end_user_id": true,
+      "default_payload_template": "topup",
+      "description": "Credits wallet balance for an existing customer.",
+      "configurable_fields": [
+        {"key": "amount", "label": "Amount (IQD)", "type": "number", "default": 60000},
+        {"key": "paymentMode", "label": "Payment Mode", "type": "select", "options": ["CASH", "EW", "CC"], "default": "CASH"}
+      ]
+    },
+    "PLAN_PURCHASE": {
+      "label": "Plan Purchase (New)",
+      "icon": "ShoppingCart",
+      "color": "#FFB74D",
+      "endpoint_key": "plan_url",
+      "method": "POST",
+      "requires_contract": true,
+      "requires_hana": true,
+      "requires_end_user_id": true,
+      "default_payload_template": "plan_purchase",
+      "description": "Purchases a new plan (operation=N). Triggers HANA polling after execution.",
+      "configurable_fields": [
+        {"key": "plan_type", "label": "Plan Type", "type": "select", "options": ["FIBER 75", "FIBER 150", "FIBER 200", "FIBER 300"], "default": "FIBER 75"},
+        {"key": "transaction_user", "label": "Transaction User", "type": "text", "default": "CM"},
+        {"key": "validationAmount", "label": "Validation Amount", "type": "number", "default": 5000}
+      ]
+    },
+    "PLAN_RENEW": {
+      "label": "Plan Renew",
+      "icon": "Autorenew",
+      "color": "#CE93D8",
+      "endpoint_key": "plan_url",
+      "method": "POST",
+      "requires_contract": true,
+      "requires_hana": false,
+      "requires_end_user_id": true,
+      "use_actual_contract": true,
+      "default_payload_template": "plan_renew",
+      "description": "Renews an existing plan (operation=R). Uses HANA actual_contract_id.",
+      "configurable_fields": [
+        {"key": "plan_type", "label": "Plan Type", "type": "select", "options": ["FIBER 75", "FIBER 150", "FIBER 200", "FIBER 300"], "default": "FIBER 150"}
+      ]
+    },
+    "PLAN_CHANGE": {
+      "label": "Plan Change",
+      "icon": "ChangeCircle",
+      "color": "#F48FB1",
+      "endpoint_key": "plan_url",
+      "method": "POST",
+      "requires_contract": true,
+      "requires_hana": false,
+      "requires_end_user_id": true,
+      "use_actual_contract": true,
+      "default_payload_template": "plan_change",
+      "description": "Changes an existing plan (operation=C). Uses HANA actual_contract_id.",
+      "configurable_fields": [
+        {"key": "plan_type", "label": "Plan Type", "type": "select", "options": ["FIBER 75", "FIBER 150", "FIBER 200", "FIBER 300"], "default": "FIBER 150"}
+      ]
+    },
+    "PLAN_C_RENEW": {
+      "label": "Plan Change+Renew",
+      "icon": "SyncAlt",
+      "color": "#80DEEA",
+      "endpoint_key": "plan_url",
+      "method": "POST",
+      "requires_contract": true,
+      "requires_hana": false,
+      "requires_end_user_id": true,
+      "use_actual_contract": true,
+      "default_payload_template": "plan_c_renew",
+      "description": "Combined plan change and renew (operation=CR).",
+      "configurable_fields": [
+        {"key": "plan_type", "label": "Plan Type", "type": "select", "options": ["FIBER 75", "FIBER 150", "FIBER 200", "FIBER 300"], "default": "FIBER 150"}
+      ]
+    },
+    "REVERSAL": {
+      "label": "Reversal",
+      "icon": "Undo",
+      "color": "#EF9A9A",
+      "endpoint_key": "plan_url",
+      "method": "POST",
+      "requires_contract": true,
+      "requires_hana": false,
+      "requires_end_user_id": true,
+      "use_actual_contract": false,
+      "default_payload_template": "reversal",
+      "description": "Reverses a previous plan operation.",
+      "configurable_fields": []
+    },
+    "WAIT": {
+      "label": "Wait / Delay",
+      "icon": "HourglassEmpty",
+      "color": "#BCAAA4",
+      "endpoint_key": null,
+      "method": null,
+      "requires_contract": false,
+      "requires_hana": false,
+      "description": "Waits for a configured duration before the next step.",
+      "configurable_fields": [
+        {"key": "duration_seconds", "label": "Duration (seconds)", "type": "number", "default": 300}
+      ]
+    }
+  },
+  "environments": {
+    "DEV": {"label": "Development", "color": "#4FC3F7", "enabled": true},
+    "QAS": {"label": "Quality Assurance", "color": "#81C784", "enabled": true},
+    "PROD": {"label": "Production", "color": "#EF9A9A", "enabled": false}
+  }
+}

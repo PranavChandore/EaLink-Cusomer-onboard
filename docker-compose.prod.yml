@@ -1,0 +1,83 @@
+# Production stack — run on the server:
+#   docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: earthlink_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-earthlink}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-earthlink_platform}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-earthlink}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - earthlink
+
+  redis:
+    image: redis:7-alpine
+    container_name: earthlink_redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - earthlink
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: earthlink_backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-earthlink}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-earthlink_platform}
+      REDIS_URL: redis://redis:6379/0
+      REQUIRE_POSTGRES: "true"
+      ENV: production
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_ALGORITHM: HS256
+      JWT_EXPIRE_HOURS: ${JWT_EXPIRE_HOURS:-24}
+      ADMIN_USERNAME: ${ADMIN_USERNAME}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      CORS_ORIGINS: ${CORS_ORIGINS}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    networks:
+      - earthlink
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: earthlink_frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${HTTP_PORT:-80}:80"
+    networks:
+      - earthlink
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  earthlink:
+    driver: bridge

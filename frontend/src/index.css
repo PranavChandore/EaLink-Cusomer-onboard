@@ -1,0 +1,113 @@
+/* =====================================================
+   EarthLink Automation Platform — Global Styles
+   Dark cyberpunk theme with EarthLink branding
+   ===================================================== */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg-base:      #080C14;
+  --bg-surface:   #0D1526;
+  --bg-card:      #111D35;
+  --bg-elevated:  #162040;
+  --border:       rgba(0, 180, 255, 0.12);
+  --border-hover: rgba(0, 180, 255, 0.3);
+
+  --accent:       #00B4FF;
+  --accent-glow:  rgba(0, 180, 255, 0.25);
+  --accent-2:     #7B2FBE;
+  --success:      #00D68F;
+  --warning:      #FFAA00;
+  --error:        #FF4D6D;
+  --info:         #4FC3F7;
+
+  --text-primary:   #E8F0FF;
+  --text-secondary: #7A8BA8;
+  --text-muted:     #4A5568;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.4), 0 0 0 1px var(--border);
+  --shadow-glow: 0 0 20px var(--accent-glow);
+  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: var(--font-sans);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-surface); }
+::-webkit-scrollbar-thumb { background: var(--bg-elevated); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* Selection */
+::selection { background: var(--accent-glow); color: var(--accent); }
+
+/* AG Grid custom dark theme overrides */
+.ag-theme-alpine-dark {
+  --ag-background-color: var(--bg-card);
+  --ag-foreground-color: var(--text-primary);
+  --ag-header-background-color: var(--bg-elevated);
+  --ag-odd-row-background-color: rgba(0,0,0,0.15);
+  --ag-border-color: var(--border);
+  --ag-row-hover-color: rgba(0, 180, 255, 0.06);
+  font-family: var(--font-sans) !important;
+  font-size: 13px !important;
+}
+
+/* React Flow dark theme */
+.react-flow__background { background: var(--bg-surface) !important; }
+.react-flow__edge-path { stroke: var(--accent) !important; }
+.react-flow__arrowhead path { fill: var(--accent) !important; }
+
+/* Animated gradient shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px var(--accent-glow); }
+  50% { box-shadow: 0 0 24px var(--accent-glow), 0 0 48px rgba(0, 180, 255, 0.1); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.animate-fade-in { animation: fadeInUp 0.3s ease both; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent) 0%, #7B2FBE 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass card */
+.glass-card {
+  background: rgba(13, 21, 38, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}

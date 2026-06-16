@@ -1,0 +1,43 @@
+# FastAPI core
+fastapi
+uvicorn[standard]
+python-multipart
+websockets
+
+# Database — asyncpg for async PG
+sqlalchemy[asyncio]
+asyncpg
+alembic
+
+# Redis + job queue
+redis
+arq
+celery
+
+# HTTP
+httpx
+
+# Auth
+python-jose[cryptography]
+passlib[bcrypt]
+
+# Config
+pydantic
+pydantic-settings
+python-dotenv
+
+# Reporting
+openpyxl
+reportlab
+
+# SAP HANA (uncomment when hdbcli is available on this machine)
+# hdbcli
+
+# Utilities
+python-dateutil
+loguru
+aiosqlite
+pytest
+pytest-asyncio
+httpx
+
